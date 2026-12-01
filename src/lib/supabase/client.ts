@@ -1,0 +1,11 @@
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config";
+
+let client: SupabaseClient | null = null;
+
+/** Browser client. Stores the session in cookies so the /admin middleware can read it. */
+export function getBrowserClient(): SupabaseClient {
+  if (!client) client = createBrowserClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return client;
+}
