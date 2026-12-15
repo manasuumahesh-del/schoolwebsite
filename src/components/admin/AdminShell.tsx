@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, FileText, LayoutDashboard, Loader2, LogOut, Menu, RotateCcw, X } from "lucide-react";
+import { ExternalLink, FileText, KeyRound, LayoutDashboard, Loader2, LogOut, Menu, RotateCcw, X } from "lucide-react";
 import clsx from "clsx";
 import { store, type SessionUser } from "@/lib/data/store";
 import { RESOURCES } from "@/lib/admin/resources";
@@ -79,6 +79,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="space-y-1 border-t border-white/10 p-3">
         <Link href="/" target="_blank" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-navy-200/80 hover:bg-white/5 hover:text-white">
           <ExternalLink className="h-4 w-4" aria-hidden /> View website
+        </Link>
+        <Link href="/admin/password" className={clsx("flex items-center gap-3 rounded-lg px-3 py-2 text-sm hover:bg-white/5 hover:text-white",
+          pathname === "/admin/password" ? "bg-white/10 text-white" : "text-navy-200/80")}>
+          <KeyRound className="h-4 w-4" aria-hidden /> Change password
         </Link>
         <button onClick={logout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-navy-200/80 hover:bg-white/5 hover:text-white">
           <LogOut className="h-4 w-4" aria-hidden /> Sign out
