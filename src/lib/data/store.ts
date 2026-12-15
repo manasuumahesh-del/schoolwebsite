@@ -270,6 +270,20 @@ export const store = {
     return user;
   },
 
+  /** Change the signed-in user's own password. The current password is checked first. */
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    if (store.mode === "demo") throw new Error("The password cannot be changed in demo mode. Connect Supabase first.");
+    const sb = getBrowserClient();
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user?.email) throw new Error("Your session has expired. Please sign in again.");
+    const { error: checkError } = await sb.auth.signInWithPassword({ email: user.email, password: currentPassword });
+    if (checkError) throw /invalid login/i.test(checkError.message) ? new Error("Your current password is incorrect.") : friendly(checkError);
+    const { error } = await sb.auth.updateUser({ password: newPassword });
+    if (error) throw friendly(error);
+    // Sign out every other device. The password is already changed, so a failure here is not an error for the user.
+    await sb.auth.signOut({ scope: "others" }).catch(() => undefined);
+  },
+
   async signOut(): Promise<void> {
     if (store.mode === "demo") {
       if (isBrowser()) localStorage.removeItem(SESSION_KEY);
